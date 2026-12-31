@@ -49,9 +49,9 @@ $out='';
 foreach($result as $r){
 	$out.='<tr>
 	<!--<td>'.$r['effort_id'].'</td>-->
-	<td>'.$r['project_title'].'</td>
+	<td>'.Filters::noXSS($r['project_title']).'</td>
 	<td>FS#'.$r['task_id'].'</td>
-	<td><a href="index.php?do=details&task_id='.$r['task_id'].'" target="_blank">'.$r['item_summary'].'</a></td>
+	<td><a href="index.php?do=details&task_id='.$r['task_id'].'" target="_blank">'.Filters::noXSS($r['item_summary']).'</a></td>
 	<td>'.formatDate($r['start_timestamp'],true).'</td>
 	<!--
 	<td>'.$r['end_timestamp'].'</td>

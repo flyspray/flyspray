@@ -64,7 +64,7 @@
 			<br>
 			<?php
 			foreach ($deps as $dependency) {
-				echo "FS#".$dependency['task_id']." : ".$dependency['item_summary']."</br>";
+				echo "FS#".$dependency['task_id']." : ".Filters::noXSS($dependency['item_summary'])."</br>";
 			}
 			?>
 		</span>
